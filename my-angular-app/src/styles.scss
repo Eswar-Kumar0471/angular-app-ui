@@ -1,0 +1,53 @@
+/* styles.scss - global (fixed: removed lighten() usage) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+:root{
+  /* canonical variables (fallbacks) */
+  --color-bg: #f5f8fb;
+  --color-bg-secondary: #f8fbfe; /* subtle second tone fallback */
+  --color-surface: #ffffff;
+  --color-text: #112e51;
+  --color-primary: #0071BC;
+  --color-accent: #D0342C;
+  --color-muted: #6b7c93;
+
+  /* layout tokens */
+  --card-radius: 14px;
+  --card-padding: 28px;
+  --glass-opacity: 0.72;
+
+  /* small helper */
+  --transition-fast: 180ms;
+  --transition-mid: 320ms;
+}
+
+/* page baseline */
+html,body { height:100%; }
+body{
+  margin:0;
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  /* use runtime-friendly gradient (uses CSS vars only) */
+  background: linear-gradient(180deg, var(--color-bg), var(--color-bg-secondary));
+  color:var(--color-text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* utility */
+.container { max-width:1200px; margin:0 auto; padding:24px; }
+
+/* subtle floating animation for hero */
+@keyframes floatY {
+  0% { transform: translateY(0) }
+  50% { transform: translateY(-8px) }
+  100% { transform: translateY(0) }
+}
+
+/* small accessible focus */
+:focus { outline: none; }
+.focus-ring { box-shadow: 0 0 0 4px rgba(0,113,188,0.12); border-radius:6px; }
+
+/* helper to reduce motion if user prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}

@@ -1,0 +1,11 @@
+:root {
+    /* default theme variables fallback (will be overridden by ThemeService) */
+    --color-bg: #f5f8fb;
+    --color-surface: #ffffff;
+    --color-text: #112e51;
+    --color-primary: #0071BC;
+    --color-accent: #D0342C;
+  }
+  body, html { height:100%; margin:0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background: var(--color-bg); color:var(--color-text); }
+  a { color: var(--color-primary); text-decoration:none; }
+  

@@ -1,0 +1,13 @@
+<div class="settings-wrap">
+    <h2>Settings</h2>
+    <div class="card">
+      <!-- src/app/components/settings/settings.component.html -->
+<label>Theme
+    <select #themeSel (change)="changeTheme(themeSel.value)">
+      <option *ngFor="let t of themes" [value]="t">{{ t }}</option>
+    </select>
+  </label>
+  
+    </div>
+  </div>
+  

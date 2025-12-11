@@ -1,0 +1,4 @@
+.dash-wrap { min-height:100vh; background:var(--color-bg); padding:20px; color:var(--color-text); }
+.topbar { display:flex; justify-content:space-between; align-items:center; background:var(--color-surface); padding:12px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.06); margin-bottom:18px; }
+.topbar .actions a, .topbar .actions button { margin-left:12px; color:var(--color-primary); }
+main { background:var(--color-surface); padding:20px; border-radius:8px; }

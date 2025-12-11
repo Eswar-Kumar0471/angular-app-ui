@@ -1,0 +1,16 @@
+<div class="dash-wrap">
+    <header class="topbar">
+      <div>Welcome, {{ user?.name || user?.username }}</div>
+      <div class="actions">
+        <a routerLink="/profile">Profile</a>
+        <a routerLink="/settings">Settings</a>
+        <button (click)="logout()">Logout</button>
+      </div>
+    </header>
+  
+    <main>
+      <h2>Dashboard</h2>
+      <p>This is a protected dashboard. Add your modules here (inventory, bookings, etc.).</p>
+    </main>
+  </div>
+  

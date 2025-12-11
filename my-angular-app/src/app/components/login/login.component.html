@@ -1,0 +1,73 @@
+<div class="modern-login">
+
+    <aside class="hero">
+      <!-- subtle SVG badge or illustration (inline for no extra requests) -->
+      <svg class="hero-badge" viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1">
+            <stop offset="0" stop-color="var(--color-primary)" stop-opacity="0.95"/>
+            <stop offset="1" stop-color="var(--color-accent)" stop-opacity="0.95"/>
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="60" r="50" fill="url(#g1)"/>
+        <text x="50%" y="54%" fill="white" text-anchor="middle" font-size="36" font-weight="700" font-family="Inter, sans-serif">E</text>
+      </svg>
+  
+      <div class="hero-words">
+        <h1>Application</h1>
+        <p>Secure access — enterprise grade</p>
+      </div>
+    </aside>
+  
+    <main class="panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>Sign in</h2>
+          <p class="muted">Welcome back — sign in to continue</p>
+        </div>
+  
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+          <label class="field">
+            <span class="lbl">Username</span>
+            <input type="text" formControlName="username" [class.invalid]="f['username'].invalid && f['username'].touched" />
+            <small class="error" *ngIf="f['username'].invalid && f['username'].touched">Enter a valid username</small>
+          </label>
+  
+          <label class="field">
+            <div class="lbl-row">
+              <span class="lbl">Password</span>
+              <button type="button" class="link" (click)="togglePassword()">{{ showPassword ? 'Hide' : 'Show' }}</button>
+            </div>
+            <div class="password-row">
+              <input [type]="showPassword ? 'text' : 'password'" formControlName="password" />
+            </div>
+            <small class="error" *ngIf="f['password'].invalid && f['password'].touched">Password required</small>
+          </label>
+  
+          <div class="row">
+            <label class="check"><input type="checkbox" formControlName="remember" /> Remember me</label>
+            <a class="forgot" routerLink="/forgot-password">Forgot?</a>
+          </div>
+  
+          <div *ngIf="errorMessage" class="form-alert">{{ errorMessage }}</div>
+  
+          <button class="btn primary" type="submit" [disabled]="loading">
+            <span *ngIf="!loading">Sign in</span>
+            <span *ngIf="loading">Signing…</span>
+          </button>
+  
+          <button type="button" class="btn sso" (click)="ssoLogin()">Sign in with SSO</button>
+        </form>
+  
+        <div class="theme-row">
+          <label for="themeSelect">Theme</label>
+          <select id="themeSelect" #t (change)="changeTheme(t.value)">
+            <option *ngFor="let th of themes" [value]="th">{{ th }}</option>
+          </select>
+        </div>
+  
+        <div class="signup">New to App? <a routerLink="/register">Create account</a></div>
+      </div>
+    </main>
+  </div>
+  
